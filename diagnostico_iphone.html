@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagnóstico X-People</title>
+<style>body{font:16px/1.45 system-ui,Arial,sans-serif;margin:0;padding:14px;background:#0a2a6b;color:#fff}h1{font-size:1.2rem;color:#ffd400;margin:0 0 8px}.l{padding:7px 10px;margin:5px 0;border-radius:8px;background:rgba(255,255,255,.12)}.ok{border-left:6px solid #3ddc84}.no{border-left:6px solid #ff5a5a;background:rgba(255,90,90,.2)}small{opacity:.8}pre{white-space:pre-wrap;word-break:break-all;background:#06173f;padding:8px;border-radius:8px;font-size:.78rem}</style></head><body>
+<h1>Diagnóstico X-People</h1>
+<noscript><div class="l no"><b>JavaScript DESLIGADO.</b> Este arquivo foi aberto numa prévia (WhatsApp, e-mail, Arquivos ou Drive) que não executa scripts. A ficha não funciona assim: abra no Safari ou no Chrome.</div></noscript>
+<div id="o"><div class="l no"><b>O JavaScript não está rodando aqui.</b><br>Este arquivo provavelmente foi aberto numa prévia (Arquivos, WhatsApp, Mensagens, e-mail ou Drive), que bloqueia scripts. A ficha não funciona assim: abra o arquivo num navegador ou no app Documents.</div></div>
+<script>
+(function(){
+var o=document.getElementById('o');o.innerHTML='';
+function add(ok,t,s){var d=document.createElement('div');d.className='l '+(ok?'ok':'no');d.innerHTML=(ok?'✅ ':'❌ ')+t+(s?'<br><small>'+s+'</small>':'');o.appendChild(d);rep.push((ok?'OK ':'FALHA ')+t+(s?' ('+s+')':''));}
+var rep=[];
+add(true,'JavaScript funciona');
+var ua=navigator.userAgent;add(true,'Aparelho/navegador',ua);
+var m=ua.match(/OS (\d+)[_.](\d+)/);if(m)add(+m[1]>=14,'iOS '+m[1]+'.'+m[2],+m[1]>=14?'versão suficiente':'versão antiga: pode faltar recurso');
+add(true,'Endereço aberto',location.protocol+'//'+(location.host||'')+(location.pathname||'').slice(-40));
+var inapp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|GSA\/|Telegram/i.test(ua);add(!inapp,'Navegador próprio do app?',inapp?'parece um navegador embutido de aplicativo':'não parece');
+try{localStorage.setItem('xpdiag','1');var ok=localStorage.getItem('xpdiag')==='1';localStorage.removeItem('xpdiag');add(ok,'Armazenamento local (suas escolhas salvas)');}catch(e){add(false,'Armazenamento local bloqueado',String(e).slice(0,80));}
+try{sessionStorage.setItem('xpdiag','1');sessionStorage.removeItem('xpdiag');add(true,'Armazenamento de sessão');}catch(e){add(false,'Armazenamento de sessão bloqueado',String(e).slice(0,80));}
+try{var f=document.createElement('iframe');f.style.cssText='width:1px;height:1px;border:0';f.srcdoc='<!DOCTYPE html><body>x</body>';f.onload=function(){var okf=false;try{okf=!!f.contentDocument.body&&f.contentDocument.body.textContent==='x';}catch(e){}add(okf,'Quadros internos (srcdoc) e acesso ao conteúdo');f.remove();show();};document.body.appendChild(f);}catch(e){add(false,'Quadros internos falharam',String(e).slice(0,80));}
+function t(n,fn){try{add(!!fn(),n);}catch(e){add(false,n,String(e).slice(0,60));}}
+t('Expressão com \\p{L} (letras Unicode)',function(){return new RegExp('\\p{L}','u').test('á');});
+t('Expressão com lookbehind (iOS 16.4+)',function(){return new RegExp('(?<=a)b').test('ab');});
+t('Expressão com flag s',function(){return new RegExp('a.b','s').test('a\nb');});
+t('Arrow function, const, template',function(){const a=(x)=>`${x}`;return a(1)==='1';});
+t('Object.entries / Array.includes',function(){return Object.entries({a:1}).length===1&&[1].includes(1);});
+t('MutationObserver',function(){return typeof MutationObserver==='function';});
+t('ResizeObserver',function(){return typeof ResizeObserver==='function';});
+t('Promise / async',function(){return typeof Promise==='function'&&(new Function('return (async()=>1)'))()!==undefined;});
+t('CSS inset (iOS 14.5+)',function(){return CSS.supports('inset','0');});
+t('CSS :has (iOS 15.4+)',function(){return CSS.supports('selector(:has(a))');});
+t('CSS aspect-ratio (iOS 15+)',function(){return CSS.supports('aspect-ratio','1/1');});
+t('CSS clamp()',function(){return CSS.supports('width','clamp(1px,2vw,3px)');});
+t('Memória: texto de 3 MB',function(){var s='x'.repeat(3000000);return s.length===3000000;});
+function show(){var p=document.createElement('div');p.className='l';p.innerHTML='<b>Mande um print desta tela</b> (ou copie o texto abaixo) para quem montou a ficha.<pre>'+rep.join('\n').replace(/</g,'&lt;')+'</pre>';o.appendChild(p);}
+setTimeout(function(){if(!document.querySelector('pre'))show();},1500);
+})();
+</script></body></html>
